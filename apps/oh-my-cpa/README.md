@@ -5,11 +5,10 @@ Oh My CPA 是 CLIProxyAPI 的 Web 控制台，可管理提供商、OAuth 账号�
 ## 安装
 
 1. 同步 1Panel 本地应用列表，找到 **Oh My CPA** 并安装。控制台端口默认 `8080`，网关端口默认 `8317`。
-2. 分别生成密钥。将第一条命令的输出填入「CPA 管理密钥」，将第二条命令的输出填入「数据加密密钥」。
+2. 用以下命令生成「CPA 管理密钥」。首次安装时可将「数据加密密钥」留空，由应用自动生成。使用已有数据库时，请沿用原密钥。
 
    ```bash
    openssl rand -hex 24
-   openssl rand -hex 32
    ```
 
 3. 打开控制台，用 CPA 管理密钥登录。通过服务器 IP 直接访问时，在 1Panel 安装的高级设置中允许控制台端口外部访问。通过反向代理访问时，将「控制台访问地址」设为浏览器使用的完整地址，例如 `https://cpa.example.com`。
@@ -18,8 +17,18 @@ Oh My CPA 是 CLIProxyAPI 的 Web 控制台，可管理提供商、OAuth 账号�
 ## 数据与升级
 
 - 网关配置、OAuth 凭据、日志和插件保存在应用安装目录的 `data/cpa/` 下。
-- 控制台的 SQLite 数据库保存在本 Compose 项目的 `oh-my-cpa-data` 命名卷中。
+- 控制台的 SQLite 数据库和自动生成的 `.master-key` 保存在本 Compose 项目的 `oh-my-cpa-data` 命名卷中。
 - 升级前同时备份应用安装目录（含 `.env`）和控制台命名卷。恢复或升级时沿用原数据加密密钥。容器版本由 1Panel 管理。
+
+## 数据加密密钥报错
+
+若首次安装时日志报 `master key must be at least 32 bytes or a 64-character hex key`，运行 `openssl rand -hex 32`，将输出的 64 个十六进制字符填入现有应用安装目录的 `.env` 中作为 `OMCPA_MASTER_KEY`，然后在同一目录重建控制台容器。
+
+```bash
+docker compose up -d --no-deps --force-recreate oh-my-cpa
+```
+
+若实例此前已正常运行，请恢复它原来的数据加密密钥。
 
 ## 官方文档
 
