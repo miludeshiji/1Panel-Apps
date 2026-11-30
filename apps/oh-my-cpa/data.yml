@@ -1,0 +1,23 @@
+name: Oh My CPA
+tags:
+  - 实用工具
+title: CLIProxyAPI 管理与用量分析控制台
+description:
+  en: Manage CLIProxyAPI providers, OAuth accounts, routing, and request usage.
+  zh: 管理 CLIProxyAPI 的提供商、OAuth 账号和路由，查看请求用量与费用。
+additionalProperties:
+  key: oh-my-cpa
+  name: Oh My CPA
+  tags:
+    - Tool
+  shortDescZh: CLIProxyAPI 管理与用量分析控制台
+  shortDescEn: CLIProxyAPI management and usage analytics console
+  type: website
+  crossVersionUpdate: true
+  limit: 0
+  website: https://omc.junze.dev
+  github: https://github.com/WizisCool/oh-my-cpa
+  document: https://github.com/WizisCool/oh-my-cpa/blob/v0.4.19/docs/zh/quickstart.md
+  architectures:
+    - amd64
+    - arm64
