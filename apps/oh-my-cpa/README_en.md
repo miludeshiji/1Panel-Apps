@@ -1,6 +1,6 @@
 # Oh My CPA
 
-Oh My CPA is a web console for managing CLIProxyAPI providers, OAuth accounts, client keys, and routing, with request usage and cost analytics. This app installs Oh My CPA **0.4.19** with its own CLIProxyAPI **8.1.8** gateway on amd64 and arm64.
+Oh My CPA is a web console for managing CLIProxyAPI providers, OAuth accounts, client keys, and routing, with request usage and cost analytics. The **0.4.19.1** 1Panel package uses the official `latest` images for Oh My CPA and CLIProxyAPI on amd64 and arm64.
 
 ## Installation
 
@@ -14,21 +14,36 @@ Oh My CPA is a web console for managing CLIProxyAPI providers, OAuth accounts, c
 3. Open the console and sign in with the CPA management key. To connect directly to the server IP, enable external access for the console port in the 1Panel advanced installation settings. If you use a reverse proxy, set the Console Public URL to the full URL used in the browser, such as `https://cpa.example.com`.
 4. Add a provider or OAuth account in the console and create a client API key. The gateway port is published on the Docker host's loopback address. OpenAI-compatible clients on that host can use `http://127.0.0.1:8317/v1`. For remote clients, configure client keys before publishing the required model API paths through an HTTPS reverse proxy.
 
-## Data and upgrades
+## Update from the console
+
+For an existing **0.4.19** installation, upgrade to **0.4.19.1** in the 1Panel local app store. The upgrade reuses the supplied key or copies the automatically generated key from the existing data volume.
+
+If you previously edited the old installation's `.env` by hand, copy the active `OMCPA_MASTER_KEY=...` setting to `data/omc-master-key.env` and set its permissions to `600` before upgrading. This preserves the key when 1Panel regenerates `.env`.
+
+After installing or upgrading the package, run the official updater installer once on the Docker host.
+
+```bash
+docker run --rm --pull always -u 0 \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  wiziscool/oh-my-cpa:latest updater install
+```
+
+Open **System Information** in Oh My CPA and click **Update now** when a new version is available. The updater pulls the new image and recreates the corresponding container. On hosts with multiple installations, use `--container` and `--cpa-container` to identify the intended containers. If the updater becomes unreachable after rebuilding the console in 1Panel, rerun the installer to reconnect it. [Upstream upgrade guide](https://github.com/WizisCool/oh-my-cpa/blob/v0.4.19/docs/install/upgrade.md)
+
+## Data and backups
 
 - Gateway configuration, OAuth credentials, logs, and plugins are stored in `data/cpa/` inside the app installation directory.
-- The console's SQLite database and automatically generated `.master-key` are stored in the project's `oh-my-cpa-data` named volume.
-- Back up both the installation directory (including `.env`) and the console's named volume before upgrading. Keep the original encryption key when upgrading or restoring data. Manage container versions in 1Panel.
+- The console's SQLite database is stored in the project's `oh-my-cpa-data` named volume.
+- The new package stores generated or migrated keys in `data/omc-master-key.env`. A manually entered key comes from the installation directory's `.env`.
+- Back up the installation directory, including the key configuration, and the console's named volume before upgrading. Reuse the original encryption key when upgrading or restoring data.
 
 ## Encryption key error
 
-If startup logs report `master key must be at least 32 bytes or a 64-character hex key` on a first installation, run `openssl rand -hex 32` and set `OMCPA_MASTER_KEY` to the resulting 64 hex characters in the installation directory's `.env` file. Recreate the console container from that directory.
+If startup logs report `master key must be at least 32 bytes or a 64-character hex key` on a first installation, run `openssl rand -hex 32` and set `OMCPA_MASTER_KEY` to the resulting 64 hex characters in the installation directory's `.env`. Reuse the original key if the instance has run successfully before. Recreate the console container from that directory.
 
 ```bash
 docker compose up -d --no-deps --force-recreate oh-my-cpa
 ```
-
-If the instance has run successfully before, restore its original encryption key.
 
 ## Official documentation
 
