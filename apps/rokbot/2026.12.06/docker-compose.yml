@@ -2,7 +2,6 @@ services:
   host:
     image: rokbot-host:2026.12.06
     container_name: ${CONTAINER_NAME}
-    platform: linux/amd64
     pull_policy: never
     init: true
     restart: unless-stopped

@@ -1,10 +1,12 @@
 # RokBot
 
-RokBot 是自托管 AI 助手。Host 管理 Bot、对话和模型配置，`box` 提供 Linux 执行桌面。本应用包对应上游 [v2026.12.06](https://github.com/hongfaqiu/rokbot/releases/tag/v2026.12.06)，支持 Linux amd64。
+RokBot 是自托管 AI 助手。Host 管理 Bot、对话和模型配置，`box` 提供 Linux 执行桌面。本应用包对应上游 [v2026.12.06](https://github.com/hongfaqiu/rokbot/releases/tag/v2026.12.06)，支持 Linux amd64 和 arm64。
 
 ## 准备镜像
 
 在 1Panel 所在的 Linux 节点准备 Git、Python 3.9+、Docker Engine 26.0+ 和 Compose 2.26+。上游建议 4 核 8 GB 内存和 40 GB 可用磁盘空间，最低配置为 2 核 4 GB 和 20 GB 可用磁盘空间。
+
+ARM64 节点原生运行 Host，通过 QEMU/binfmt 模拟运行 amd64 的 `box`。请先在 Docker 宿主机启用 x86-64 模拟。镜像准备和面板安装都会检查模拟是否可用。上游将单机模拟标为实验性。 [上游 ARM 部署说明](https://github.com/hongfaqiu/rokbot/blob/v2026.12.06/docs/deployment.md)
 
 进入本地应用包的 `2026.12.06` 目录，在 1Panel 使用的同一个 Docker 守护进程上准备镜像。构建脚本使用固定版本的上游工具下载并校验所需文件，准备 `rokbot-host:2026.12.06` 和 `rokbot-box-input:7891cb0`。
 

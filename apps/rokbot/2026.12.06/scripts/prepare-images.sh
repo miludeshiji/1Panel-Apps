@@ -11,10 +11,10 @@ case "$*" in
     *) usage >&2; exit 2 ;;
 esac
 
-docker_platform=$(docker info --format '{{.OSType}}/{{.Architecture}}')
-case "$docker_platform" in
-    linux/x86_64|linux/amd64) ;;
-    *) printf 'RokBot for 1Panel requires a Linux amd64 Docker daemon. Found %s.\n' "$docker_platform" >&2; exit 1 ;;
+host_platform=$(docker version --format '{{.Server.Os}}/{{.Server.Arch}}')
+case "$host_platform" in
+    linux/amd64|linux/arm64) ;;
+    *) printf 'RokBot for 1Panel requires a Linux amd64 or arm64 Docker daemon. Found %s.\n' "$host_platform" >&2; exit 1 ;;
 esac
 
 release=v2026.12.06
@@ -31,7 +31,7 @@ if [[ $(git -C "$source_dir" rev-parse HEAD) != "$upstream_commit" ]]; then
     exit 1
 fi
 
-export DOCKER_DEFAULT_PLATFORM=linux/amd64
+export DOCKER_DEFAULT_PLATFORM="$host_platform"
 python3 "$source_dir/host/deploy.py" doctor
 build_args=(--image "rokbot-host:${release#v}")
 if [[ "${1:-}" == --with-web ]]; then

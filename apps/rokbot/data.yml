@@ -20,3 +20,4 @@ additionalProperties:
   document: https://github.com/hongfaqiu/rokbot/blob/v2026.12.06/docs/deployment.md
   architectures:
     - amd64
+    - arm64
