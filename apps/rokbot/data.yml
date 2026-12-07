@@ -1,0 +1,22 @@
+name: RokBot
+tags:
+  - 实用工具
+title: 自托管 AI 助手与 Linux 执行桌面
+description:
+  en: Self-hosted AI assistant with configurable models and a Linux execution desktop.
+  zh: 可自选模型的自托管 AI 助手，支持 Linux 执行桌面。
+additionalProperties:
+  key: rokbot
+  name: RokBot
+  tags:
+    - Tool
+  shortDescZh: 自托管 AI 助手与 Linux 执行桌面
+  shortDescEn: Self-hosted AI assistant with a Linux execution desktop
+  type: website
+  crossVersionUpdate: true
+  limit: 0
+  website: https://rokbot.cosfoc.com
+  github: https://github.com/hongfaqiu/rokbot
+  document: https://github.com/hongfaqiu/rokbot/blob/v2026.12.06/docs/deployment.md
+  architectures:
+    - amd64

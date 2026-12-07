@@ -1,0 +1,89 @@
+services:
+  host:
+    image: rokbot-host:2026.12.06
+    container_name: ${CONTAINER_NAME}
+    platform: linux/amd64
+    pull_policy: never
+    init: true
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - target: 8000
+        published: "${PANEL_APP_PORT_HTTP}"
+        host_ip: ${ROKBOT_LISTEN_ADDRESS:-127.0.0.1}
+        protocol: tcp
+      - target: 8001
+        published: "${PANEL_APP_PORT_WEB}"
+        host_ip: ${ROKBOT_LISTEN_ADDRESS:-127.0.0.1}
+        protocol: tcp
+    environment:
+      ROKBOT_PORT: "8000"
+      ROKBOT_WEB_PORT: "8001"
+      ROKBOT_BIND: "0.0.0.0"
+      ROKBOT_PUBLIC_PORT: ${PANEL_APP_PORT_HTTP}
+      ROKBOT_WEB_PUBLIC_PORT: ${PANEL_APP_PORT_WEB}
+      ROKBOT_PUBLIC_URL: ${ROKBOT_PUBLIC_URL:-}
+      ROKBOT_WEB_PUBLIC_URL: ${ROKBOT_WEB_PUBLIC_URL:-}
+      ROKBOT_BOX_HOST: box
+      ROKBOT_BOX_IMAGE: rokbot-box-input:7891cb0
+      ROKBOT_BOX_BUILTIN: "1"
+      ROKBOT_VNC_URL: http://box:6081
+      ROKBOT_FORK_VNC_URL: http://box:6081
+      TZ: Asia/Shanghai
+    volumes:
+      - host-data:/data
+    networks:
+      - rokbot
+      - 1panel-network
+    depends_on:
+      - box
+    healthcheck:
+      test: ["CMD", "/exec-daemon/node", "deploy/healthcheck.mjs"]
+      interval: 15s
+      timeout: 15s
+      start_period: 90s
+      retries: 3
+    stop_grace_period: 25s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    labels:
+      createdBy: Apps
+
+  box:
+    image: rokbot-box-input:7891cb0
+    container_name: ${CONTAINER_NAME}-box
+    platform: linux/amd64
+    pull_policy: never
+    restart: unless-stopped
+    shm_size: 1gb
+    volumes:
+      - box-home:/home/box
+      - box-workspace:/workspace
+    networks:
+      - rokbot
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    labels:
+      createdBy: Apps
+
+volumes:
+  host-data:
+  box-home:
+  box-workspace:
+
+networks:
+  rokbot:
+    driver: bridge
+  1panel-network:
+    external: true

@@ -1,0 +1,45 @@
+additionalProperties:
+  formFields:
+    - default: "18080"
+      envKey: PANEL_APP_PORT_HTTP
+      required: true
+      type: number
+      labelEn: Host HTTP Port
+      labelZh: 管理与客户端端口
+      edit: true
+      rule: paramPort
+    - default: "18081"
+      envKey: PANEL_APP_PORT_WEB
+      required: true
+      type: number
+      labelEn: Web Client Port
+      labelZh: 网页客户端端口
+      edit: true
+      rule: paramPort
+    - default: "127.0.0.1"
+      envKey: ROKBOT_LISTEN_ADDRESS
+      required: true
+      type: text
+      labelEn: Listen Address
+      labelZh: 监听地址
+      edit: true
+      helperEn: Both ports bind to this address. Keep 127.0.0.1 for a reverse proxy, or enter the server LAN IP for direct access.
+      helperZh: 两个端口共用此地址。使用反向代理可保留 127.0.0.1，局域网直连时填写服务器的局域网 IP。
+    - default: ""
+      envKey: ROKBOT_PUBLIC_URL
+      required: false
+      type: text
+      labelEn: Host Public URL (optional)
+      labelZh: Host 访问地址（可选）
+      edit: true
+      helperEn: "Enter the Host origin used by clients, such as https://bot.example.com or http://192.168.1.100:18080."
+      helperZh: "填写客户端实际访问的 Host 地址，例如 https://bot.example.com 或 http://192.168.1.100:18080。"
+    - default: ""
+      envKey: ROKBOT_WEB_PUBLIC_URL
+      required: false
+      type: text
+      labelEn: Web Client Public URL (optional)
+      labelZh: 网页客户端访问地址（可选）
+      edit: true
+      helperEn: "For a reverse proxy, enter the Web origin without /web/. Use a different origin from the Host, such as https://chat.example.com."
+      helperZh: "反向代理时填写网页客户端的实际访问地址，去掉 /web/ 路径。它须与 Host 地址不同，例如 https://chat.example.com。"
