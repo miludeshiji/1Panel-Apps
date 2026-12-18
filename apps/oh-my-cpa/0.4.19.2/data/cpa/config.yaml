@@ -1,0 +1,19 @@
+config-version: 8
+server:
+  host: ""
+  port: 8317
+management:
+  allow-remote: true
+  secret-key: ""
+  disable-control-panel: true
+access:
+  api-keys: []
+oauth:
+  auth-dir: /root/.cli-proxy-api
+observability:
+  usage:
+    usage-statistics-enabled: true
+    redis-usage-queue-retention-seconds: 60
+plugins:
+  enabled: false
+  dir: /CLIProxyAPI/plugins

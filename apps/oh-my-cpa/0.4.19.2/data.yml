@@ -1,0 +1,47 @@
+additionalProperties:
+  formFields:
+    - default: "8080"
+      envKey: PANEL_APP_PORT_HTTP
+      required: true
+      type: number
+      labelEn: Console HTTP Port
+      labelZh: 控制台 HTTP 端口
+      edit: true
+      rule: paramPort
+    - default: "8317"
+      envKey: PANEL_APP_PORT_CPA
+      required: true
+      type: number
+      labelEn: CLIProxyAPI Port
+      labelZh: CLIProxyAPI 网关端口
+      edit: true
+      rule: paramPort
+      helperEn: The gateway port listens on the Docker host's loopback address.
+      helperZh: 网关端口仅监听宿主机回环地址。
+    - default: ""
+      envKey: CPA_MANAGEMENT_KEY
+      required: true
+      type: password
+      labelEn: CPA Management Key
+      labelZh: CPA 管理密钥
+      edit: true
+      helperEn: Generate with openssl rand -hex 24 and use it to sign in to Oh My CPA.
+      helperZh: 使用 openssl rand -hex 24 生成，此密钥也用于登录 Oh My CPA。
+    - default: ""
+      envKey: OMCPA_MASTER_KEY
+      required: false
+      type: password
+      labelEn: Encryption Key (optional)
+      labelZh: 数据加密密钥（可选）
+      edit: false
+      helperEn: Leave blank for automatic generation on a fresh install. For an existing database, use its original key. A new custom key can be generated with openssl rand -hex 32.
+      helperZh: 首次安装可留空自动生成。使用已有数据库时请沿用原密钥。可用 openssl rand -hex 32 生成自定义密钥。
+    - default: ""
+      envKey: OMCPA_PUBLIC_URL
+      required: false
+      type: text
+      labelEn: Console Public URL (optional)
+      labelZh: 控制台访问地址（可选）
+      edit: true
+      helperEn: Enter the browser-facing URL when using a reverse proxy, such as https://cpa.example.com.
+      helperZh: 使用反向代理时填写浏览器实际访问的地址，例如 https://cpa.example.com。
